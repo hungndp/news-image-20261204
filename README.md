@@ -13,13 +13,13 @@ A Russian missile struck a Kyiv shopping mall, the third day of strikes on the c
 ## Inside the image
 
 - **Heroes:** the Kyiv mall strike (searchlights, lit windows, impact burst over the roof) and the Huang hearing (chip on screen, circuit traces, US and China flags, six senators at the table).
-- **Twelve scenes:** the bitcoin/gold split, the Riyadh interception, the Quad walkout (one chair tipped, crossed out), India's 33% banner with a crowd, Seoul's scales of justice, Malaysia's phone with a "16" shield, Europe's advisers flying to Washington, the UK ransomware-payment ban, the Mercosur summit table, the Fiji port, Europa Clipper's Earth flyby, and Gukesh's game 7.
+- **Twelve scenes:** the bitcoin/gold split, the Riyadh interception, the Quad walkout (one chair tipped, crossed out), India's 33% banner with a crowd, Seoul's scales of justice, Malaysia's twin towers, parliament and a teenager with a phone, Europe's advisers flying to Washington, the UK ransomware-payment ban (locked laptop between a hospital and a school), the Mercosur summit table, the Fiji port, Europa Clipper's Earth flyby, and Gukesh's game 7.
 - **The ledger:** the other 30 stories in three columns, each with its outlet and status.
-- **Furniture:** masthead date, audit strap (31 confirmed · 13 developing · 0 invented), world map, UTC first-reports timeline, region tally, date check.
+- **Furniture:** masthead date, audit strap (36 confirmed · 8 developing · 0 invented), world map, UTC first-reports timeline, region tally, date check.
 
 ## Audit
 
-31 stories confirmed, 13 developing (single-source or scheduled), 0 invented. Two widely recirculated items were checked and left out: Asia flood death tolls from November–December 2025 being passed off as 2026 news, and follow-ups to the November 2025 Hong Kong fire. Every item was first reported in the Dec 3–4 cycle or on Dec 4 itself.
+36 stories confirmed, 8 developing (single-source or scheduled), 0 invented. Five items were confirmed on a second source in the L1 fix pass (2026-12-06): the Riyadh interception (Qatar Tribune + Gulf News), the 918-drone claim (DW + Reuters wire), the OSCE Lugano meeting (DW + Reuters), the Gaza stabilisation force (Gulf News + Reuters), and the Falcon 9 Chorus launch, which lifted off on time at 12:55 UTC Dec 4 (Florida Today + SpaceX). Two widely recirculated items were checked and left out: Asia flood death tolls from November–December 2025 being passed off as 2026 news, and follow-ups to the November 2025 Hong Kong fire. Every item was first reported in the Dec 3–4 cycle or on Dec 4 itself.
 
 ## Regions (14)
 
@@ -35,7 +35,7 @@ DW, Reuters, AP, AFP, USA Today, Anadolu, Xinhua, Nikkei Asia, Japan Times, Al J
 mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
 ```
 
-Node standard library only — the program carries its own PNG encoder, its own 5x7 bitmap font and its own vector scene toolkit, renders at 2x supersample and downsamples, and finishes with a seeded paper grain. No network, no fonts, no dependencies. Two runs write byte-identical `entry.png` (1024x1024, 393,655 bytes, sha256 `f5005c7f28e3094ed1fb467b5f882cef5e5c29f480fc1859a3e8146fdd5d2686`).
+Node standard library only — the program carries its own PNG encoder, its own 5x7 bitmap font and its own vector scene toolkit, renders at 2x supersample and downsamples, and finishes with a seeded paper grain. No network, no fonts, no dependencies. Two runs write byte-identical `entry.png` (1024x1024, 393,019 bytes, sha256 `024d6f642f08c26e529d3c2512b08dadc7531cf1d9b2b4d7abd5834b99bc340d`).
 
 ---
 

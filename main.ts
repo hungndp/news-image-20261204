@@ -321,7 +321,9 @@ function trunc(s: string, maxW: number, scale: number): string {
 
 // --------------------------------------------------------------------- data
 // Status: C = confirmed (2+ outlets or official), D = developing / single
-// authoritative source / scheduled. 31 confirmed / 13 developing / 0 invented.
+// authoritative source / scheduled. 36 confirmed / 8 developing / 0 invented
+// (L1 fix pass 2026-12-06: #4, #15, #17, #23, #40 confirmed on second sources;
+// #40 headline updated to the launch outcome, 12:55 UTC Dec 4).
 type Status = "C" | "D";
 interface Scene {
   n: number;
@@ -345,7 +347,7 @@ const SCENES: Scene[] = [
   { n: 1, region: "EEU", beat: "CONFLICT", head: "RUSSIAN MISSILE HITS KYIV MALL", sub: "4 KILLED, 7 WOUNDED IN OBOLON CENTRE — THIRD DAY OF STRIKES", src: "DW + ECONOMIC TIMES", st: "C", art: "kyiv" },
   { n: 2, region: "NAM", beat: "TECH", head: "SENATORS GRILL NVIDIA'S HUANG", sub: "HEARING ON AI CHIP SALES TO CHINA — HUANG WARNS ON CHINA AI LEAD", src: "USA TODAY + REUTERS", st: "C", art: "huang" },
   { n: 3, region: "GLO", beat: "MARKETS", head: "BITCOIN DIVES 11%, GOLD SOARS", sub: "BTC BELOW $52K — GOLD PAST $3,700", src: "CRYPTOBRIEFING", st: "C", art: "markets" },
-  { n: 4, region: "MDE", beat: "CONFLICT", head: "MISSILE INTERCEPTED OVER RIYADH", sub: "SAUDI DEFENCE: HOUTHI MISSILE STOPPED", src: "QATAR TRIBUNE + GULF NEWS", st: "D", art: "riyadh" },
+  { n: 4, region: "MDE", beat: "CONFLICT", head: "MISSILE INTERCEPTED OVER RIYADH", sub: "SAUDI DEFENCE: HOUTHI MISSILE STOPPED", src: "QATAR TRIBUNE + GULF NEWS", st: "C", art: "riyadh" },
   { n: 5, region: "AFR", beat: "DIPLOMACY", head: "UAE QUITS SUDAN PEACE QUAD", sub: "WALKOUT AFTER US WARNING — KHARTOUM", src: "DAWN + THE NATION", st: "C", art: "quad" },
   { n: 6, region: "SAS", beat: "POLITICS", head: "INDIA CLEARS WOMEN'S QUOTA BILLS", sub: "RAJYA SABHA 177-65 FOR 33% QUOTA", src: "EDEXLIVE", st: "C", art: "india" },
   { n: 7, region: "EAS", beat: "JUSTICE", head: "SEOUL UPHOLDS EX-FIRST LADY'S TERM", sub: "COURT KEEPS 5-YEAR TERM — KIM KEON HEE", src: "ANADOLU", st: "C", art: "seoul" },
@@ -359,15 +361,15 @@ const SCENES: Scene[] = [
 ];
 
 const GRID: GridItem[] = [
-  { n: 15, region: "EEU", head: "UKRAINE DRONE SWARM; 918 DOWNED", src: "DW", st: "D" },
+  { n: 15, region: "EEU", head: "UKRAINE DRONE SWARM; 918 DOWNED", src: "DW + REUTERS", st: "C" },
   { n: 16, region: "EUR", head: "BERLIN SUMMONS RUSSIAN ENVOY", src: "DW", st: "C" },
-  { n: 17, region: "EUR", head: "OSCE MINISTERS MEET IN LUGANO", src: "DW", st: "D" },
+  { n: 17, region: "EUR", head: "OSCE MINISTERS MEET IN LUGANO", src: "DW + REUTERS", st: "C" },
   { n: 18, region: "EUR", head: "EU27 AGREE TOUGHER VISA RULES", src: "AGENCE EUROPE", st: "C" },
   { n: 19, region: "EUR", head: "NOBEL PEACE CHAIR DENIED 2ND TERM", src: "JAPAN TIMES", st: "C" },
   { n: 20, region: "EUR", head: "VATICAN PANEL FINDS ABUSE OF NUNS", src: "EDEXLIVE", st: "C" },
   { n: 21, region: "MDE", head: "EISENKOT NEARS NEW ISRAEL GOVT", src: "JAPAN TIMES", st: "D" },
   { n: 22, region: "MDE", head: "UN SECURITY COUNCIL TEAM IN DAMASCUS", src: "XINHUA", st: "C" },
-  { n: 23, region: "MDE", head: "GAZA FORCE AIMS FOR 500 TROOPS", src: "GULF NEWS", st: "D" },
+  { n: 23, region: "MDE", head: "GAZA FORCE AIMS 500 TROOPS", src: "GULF NEWS + REUTERS", st: "C" },
   { n: 24, region: "MDE", head: "LEBANON: NO SOVEREIGNTY CONCESSIONS", src: "XINHUA", st: "C" },
   { n: 25, region: "AFR", head: "UN SEEKS $2.8BN FOR HORN HUNGER", src: "JAGRAN JOSH", st: "C" },
   { n: 26, region: "AFR", head: "RSF DRONE STRIKES KILL 9", src: "XINHUA", st: "D" },
@@ -384,7 +386,7 @@ const GRID: GridItem[] = [
   { n: 37, region: "SAM", head: "MEXICO IN TALKS WITH RUSSIA", src: "REUTERS", st: "C" },
   { n: 38, region: "SAM", head: "PARAGUAY EX-FIRST LADY ARRESTED", src: "AL JAZEERA", st: "C" },
   { n: 39, region: "OCE", head: "VANUATU LEADS DEEP-SEA REVIEW", src: "PINA", st: "C" },
-  { n: 40, region: "SPC", head: "FALCON 9 SET FOR CHORUS LAUNCH", src: "FLORIDA TODAY", st: "D" },
+  { n: 40, region: "SPC", head: "FALCON 9 LOFTS CHORUS", src: "FLORIDA TODAY + SPACEX", st: "C" },
   { n: 41, region: "SPT", head: "ARSENAL LEAD CUT TO FOUR", src: "IANS", st: "C" },
   { n: 42, region: "GLO", head: "NIKKEI JUMPS 1.6%; ASIA MIXED", src: "FIN. BROKERAGE", st: "C" },
   { n: 43, region: "GLO", head: "UNESCO HONOURS JERUSALEM BAGEL", src: "QATAR TRIBUNE", st: "C" },
@@ -400,7 +402,7 @@ const TIMELINE: string[] = [
   "00:01 · UAE EXITS SUDAN PEACE QUAD",
   "00:20 · BRAZIL UNVEILS $540M AIRLINE AID",
   "00:43 · PARAGUAY EX-FIRST LADY ARRESTED",
-  "12:55 · FALCON 9 / MDA CHORUS LAUNCH WINDOW",
+  "12:55 · FALCON 9 LAUNCHES MDA CHORUS",
 ];
 
 // Region pins on the map: lon/lat of the story's place.
@@ -752,27 +754,35 @@ function artSeoul(x: number, y: number, w: number, h: number): void {
 }
 
 function artMalaysia(x: number, y: number, w: number, h: number): void {
-  rect(x, y, w, h, PANEL);
-  // Big phone with an app grid.
-  const px0 = x + 40;
-  const py0 = y + 4;
-  rect(px0, py0, 62, 60, [28, 35, 51]);
-  rect(px0 + 4, py0 + 4, 54, 52, [223, 232, 242]);
-  const appColors: RGB[] = [[31, 111, 235], [46, 107, 52], [179, 38, 30], [180, 134, 11], [107, 79, 161], [15, 118, 110], [194, 87, 27], [161, 29, 94], [31, 78, 121]];
-  for (let r = 0; r < 3; r++) {
-    for (let c = 0; c < 3; c++) {
-      rect(px0 + 9 + c * 16, py0 + 9 + r * 16, 12, 12, appColors[r * 3 + c]);
-    }
+  rect(x, y, w, h, SKY);
+  // Petronas twin towers on the Kuala Lumpur skyline, joined by a skybridge.
+  rect(x + 12, y + 14, 16, 48, [90, 110, 140]);
+  rect(x + 34, y + 14, 16, 48, [90, 110, 140]);
+  poly([[x + 12, y + 14], [x + 28, y + 14], [x + 20, y + 4]], [90, 110, 140]);
+  poly([[x + 34, y + 14], [x + 50, y + 14], [x + 42, y + 4]], [90, 110, 140]);
+  rect(x + 28, y + 30, 6, 3, [90, 110, 140]);
+  for (let r = 0; r < 4; r++) {
+    rect(x + 16, y + 20 + r * 10, 8, 3, [223, 232, 242]);
+    rect(x + 38, y + 20 + r * 10, 8, 3, [223, 232, 242]);
   }
-  // Shield with "16" overlapping the phone's lower right.
-  const shx = x + w - 62;
-  const shy = y + h - 42;
-  poly([[shx, shy], [shx + 26, shy], [shx + 26, shy + 16], [shx + 13, shy + 30], [shx, shy + 16]], WHITE);
-  poly([[shx + 2, shy + 2], [shx + 24, shy + 2], [shx + 24, shy + 15], [shx + 13, shy + 27], [shx + 2, shy + 15]], BLUE);
-  drawText(shx + 7, shy + 9, "16", 1, WHITE);
-  // Red prohibition mark over the phone's top right.
-  ring(x + w - 26, y + 14, 10, 2.5, RED);
-  line(x + w - 33, y + 21, x + w - 19, y + 7, RED, 2.5);
+  // Ground.
+  rect(x, y + 62, w, 10, [168, 178, 150]);
+  // Parliament building with dome, centre-right.
+  rect(x + 122, y + 44, 74, 18, WHITE);
+  rect(x + 122, y + 44, 74, 2, INK);
+  poly([[x + 140, y + 44], [x + 178, y + 44], [x + 159, y + 34]], WHITE);
+  circle(x + 159, y + 44, 8, [200, 200, 195]);
+  for (let i = 0; i < 4; i++) rect(x + 130 + i * 16, y + 48, 4, 14, [200, 200, 195]);
+  // Malaysian flag on a pole at the right.
+  line(x + 210, y + 8, x + 210, y + 62, INK, 1.2);
+  flagStripes(x + 211, y + 10, 20, 10, [RED, WHITE, RED, WHITE], true);
+  rect(x + 212, y + 10, 8, 5, BLUE);
+  circle(x + 216, y + 12, 1.6, GOLD);
+  // A teenager with a phone and an adult beside them, in front of parliament.
+  person(x + 88, y + 62, 1.0, [31, 111, 235], [214, 178, 150]);
+  rect(x + 92, y + 48, 5, 8, [28, 35, 51]);
+  person(x + 108, y + 62, 1.15, [46, 107, 52], [190, 160, 130]);
+  line(x + 104, y + 52, x + 99, y + 44, [46, 107, 52], 2);
 }
 
 function artAdvisers(x: number, y: number, w: number, h: number): void {
@@ -806,31 +816,36 @@ function artAdvisers(x: number, y: number, w: number, h: number): void {
 
 function artRansomware(x: number, y: number, w: number, h: number): void {
   rect(x, y, w, h, PANEL);
-  // Hospital (left) and school (right).
-  rect(x + 8, y + 26, 52, 34, WHITE);
-  rect(x + 8, y + 26, 52, 3, INK);
-  rect(x + 28, y + 12, 12, 12, RED);
-  rect(x + 31, y + 9, 6, 18, RED);
-  rect(x + 25, y + 15, 18, 6, RED);
-  for (let i = 0; i < 3; i++) rect(x + 14 + i * 14, y + 34, 8, 8, SKY);
-  rect(x + w - 60, y + 26, 52, 34, [232, 226, 208]);
-  rect(x + w - 60, y + 26, 52, 3, INK);
-  line(x + w - 34, y + 26, x + w - 34, y + 14, INK, 1.2);
-  rect(x + w - 33, y + 14, 14, 8, RED);
-  for (let i = 0; i < 3; i++) rect(x + w - 54 + i * 14, y + 34, 8, 8, SKY);
-  rect(x, y + h - 12, w, 12, [200, 192, 170]);
-  // Shield with a check in the middle.
+  // Hospital (left) with a red-cross sign.
+  rect(x + 6, y + 24, 54, 36, WHITE);
+  rect(x + 6, y + 24, 54, 3, INK);
+  rect(x + 26, y + 10, 14, 14, RED);
+  rect(x + 31, y + 12, 4, 10, WHITE);
+  rect(x + 28, y + 15, 10, 4, WHITE);
+  for (let i = 0; i < 3; i++) rect(x + 12 + i * 14, y + 32, 8, 8, SKY);
+  rect(x + 26, y + 46, 14, 14, [200, 200, 195]);
+  // School (right) with a flag on its pole.
+  rect(x + w - 62, y + 24, 54, 36, [232, 226, 208]);
+  rect(x + w - 62, y + 24, 54, 3, INK);
+  line(x + w - 35, y + 24, x + w - 35, y + 10, INK, 1.2);
+  rect(x + w - 34, y + 10, 13, 8, RED);
+  for (let i = 0; i < 3; i++) rect(x + w - 56 + i * 14, y + 32, 8, 8, SKY);
+  rect(x + w - 42, y + 46, 14, 14, [200, 200, 195]);
+  // Street.
+  rect(x, y + h - 10, w, 10, [200, 192, 170]);
+  // Desk between the two buildings, with a laptop whose screen is locked.
   const cx = x + w / 2;
-  const cy = y + 30;
-  poly([[cx - 16, cy - 14], [cx + 16, cy - 14], [cx + 16, cy + 2], [cx, cy + 18], [cx - 16, cy + 2]], BLUE);
-  poly([[cx - 13, cy - 11], [cx + 13, cy - 11], [cx + 13, cy + 1], [cx, cy + 14], [cx - 13, cy + 1]], [31, 111, 235]);
-  line(cx - 7, cy - 1, cx - 1, cy + 5, WHITE, 2.5);
-  line(cx - 1, cy + 5, cx + 9, cy - 7, WHITE, 2.5);
-  // Crossed-out coin bottom-right.
-  circle(x + w - 26, y + h - 22, 9, GOLD);
-  drawText(x + w - 29, y + h - 26, "$", 1, INK);
-  ring(x + w - 26, y + h - 22, 11, 2.5, RED);
-  line(x + w - 34, y + h - 14, x + w - 18, y + h - 30, RED, 2.5);
+  rect(cx - 24, y + 54, 48, 4, [122, 90, 56]);
+  rect(cx - 22, y + 58, 3, 4, [96, 68, 40]);
+  rect(cx + 19, y + 58, 3, 4, [96, 68, 40]);
+  rect(cx - 14, y + 32, 28, 20, [28, 35, 51]);
+  rect(cx - 16, y + 52, 32, 3, [90, 96, 110]);
+  // Padlock on the dark screen.
+  ring(cx, y + 39, 4.5, 1.6, GOLD);
+  rect(cx - 6, y + 39, 12, 9, RED);
+  circle(cx, y + 43, 1.6, GOLD);
+  // IT worker standing at the desk, facing the locked screen.
+  person(cx + 32, y + 62, 1.0, [31, 78, 121], [214, 178, 150]);
 }
 
 function artMercosur(x: number, y: number, w: number, h: number): void {
@@ -1078,7 +1093,7 @@ function drawLedger(): void {
   for (let i = 0; i < 10; i++) {
     for (let c = 0; c < 3; c++) {
       const g = GRID[i * 3 + c];
-      const y = 852 + i * 13;
+      const y = 852 + i * 14;
       const row = g.n + " " + g.head + " — " + g.src;
       drawText(colX[c], y, trunc(row, colW - 16, 1), 1, INK);
       circle(colX[c] + colW - 13, y + 3, 2.5, statusColor(g.st));
